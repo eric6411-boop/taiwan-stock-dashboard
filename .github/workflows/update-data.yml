@@ -1,0 +1,52 @@
+# 放到你的 repo 的 .github/workflows/update-data.yml
+# 排程時間為 Asia/Taipei 交易日（週一至週五）14:45 / 17:30 / 22:50，
+# GitHub cron 用 UTC：台北 14:45=UTC 06:45、17:30=UTC 09:30、22:50=UTC 14:50。
+# 注意：GitHub 排程可能延遲數分鐘，且假日仍會觸發——腳本會自動往回找最近交易日，
+# data.json 沒變就不 commit，所以假日跑也無害。
+name: update-data
+
+on:
+  schedule:
+    - cron: "45 6 * * 1-5"    # 14:45 Asia/Taipei（收盤後，法人/融資可能尚未公布）
+    - cron: "30 9 * * 1-5"    # 17:30 Asia/Taipei（法人與融資融券大致公布後）
+    - cron: "50 14 * * 1-5"   # 22:50 Asia/Taipei（配合晚間分析，美股盤初）
+  workflow_dispatch:           # 手動觸發
+
+permissions:
+  contents: write              # 允許把更新後的 data.json commit 回 repo
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional deps (yfinance)
+        run: pip install -r requirements.txt
+
+      - name: Update data.json
+        env:
+          # 在 repo Settings > Secrets and variables > Actions 新增 FINMIND_TOKEN
+          # 沒有設定也可以跑，FinMind 備援會自動跳過。
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: python update_data.py --out data.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "data.json 無變化，不 commit"
+          else
+            git commit -m "chore: update data.json ($(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M') Taipei)"
+            git push
+          fi
