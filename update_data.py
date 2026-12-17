@@ -438,6 +438,78 @@ def _moving_averages(code, market, end, token, use_yf, col: Collector):
             "history_days": 0, "history_last_date": None}
 
 
+# ---------------------------------------------------------------- 盤中即時（TWSE MIS）
+def _mis_price(x):
+    """MIS z 常為 '-'（無最新成交價欄位）；改用 trade.z 最後成交，
+    再退到買賣價中間價／最佳買價，並標示來源，不假裝成交價。"""
+    z = num(x.get("z"))
+    if z:
+        return z, "last"
+    tz = num((x.get("trade") or {}).get("z"))
+    if tz:
+        return tz, "last_trade"
+    def first(s):
+        for p in str(s or "").split("_"):
+            v = num(p)
+            if v:
+                return v
+        return None
+    bid, ask = first(x.get("b")), first(x.get("a"))
+    if bid and ask:
+        return round((bid + ask) / 2, 2), "bid_ask_mid"
+    if bid:
+        return bid, "best_bid"
+    if ask:
+        return ask, "best_ask"
+    return None, None
+
+
+def mis_intraday(targets):
+    """targets: [(code, market)]，market listed/otc；指數固定加 tse_t00。
+    回傳 intraday dict。MIS 為證交所即時行情（約 5 秒延遲）。"""
+    ex = ["tse_t00.tw"] + [
+        f"{'otc' if m == 'otc' else 'tse'}_{c}.tw" for c, m in targets]
+    url = ("https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch="
+           + "|".join(ex) + f"&_={int(time.time() * 1000)}")
+    j = fetch_json(url, timeout=20, retries=2)
+    rows = j.get("msgArray") or []
+    if not rows:
+        raise ValueError("MIS 無即時行情")
+    now = datetime.now(TAIPEI)
+    today = now.date()
+    def parse(x):
+        last, src = _mis_price(x)
+        prev = num(x.get("y"))
+        chg = round(last - prev, 2) if last is not None and prev else None
+        d = str(x.get("d") or "")
+        return {"code": x.get("c"), "name": x.get("n"),
+                "market": "otc" if x.get("ex") == "otc" else "listed",
+                "date": f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else None,
+                "time": x.get("t"), "open": num(x.get("o")),
+                "high": num(x.get("h")), "low": num(x.get("l")),
+                "last": last, "price_source": src, "prev_close": prev,
+                "change": chg,
+                "change_pct": round(chg / prev * 100, 2) if chg is not None and prev else None,
+                "volume_lots": num(x.get("v"))}
+    parsed = [parse(x) for x in rows]
+    index = next((q for q in parsed if q["code"] == "t00"), None)
+    quotes = [q for q in parsed if q["code"] != "t00"]
+    mis_date = (index or {}).get("date") or (quotes[0]["date"] if quotes else None)
+    mins = now.hour * 60 + now.minute
+    if now.weekday() >= 5 or mis_date != today.isoformat():
+        status = "closed"
+    elif mins < 9 * 60:
+        status = "preopen"
+    elif mins <= 13 * 60 + 30:
+        status = "intraday"
+    else:
+        status = "closed"
+    return {"date": mis_date, "fetched_at": now.isoformat(timespec="seconds"),
+            "market_status": status, "stale": mis_date != today.isoformat(),
+            "source": "TWSE MIS 即時行情（約 5 秒延遲）",
+            "index": index, "quotes": quotes}
+
+
 # ---------------------------------------------------------------- 組裝
 def with_flows(q, flows):
     f = flows.get(q["code"], {})
@@ -479,7 +551,7 @@ def fetch_margin_with_fallback(fn, d: date, source: str, col: Collector):
 
 
 def build(requested: date, holdings, use_yf: bool, token: str | None,
-          joint_ma_cap: int = JOINT_MA_CAP):
+          joint_ma_cap: int = JOINT_MA_CAP, use_intraday: bool = True):
     col = Collector()
     # 找最近交易日：以 TWSE MI_INDEX 有收盤行情為準，往回最多 7 天
     data_date, index, sectors, listed = None, None, [], {}
@@ -618,8 +690,37 @@ def build(requested: date, holdings, use_yf: bool, token: str | None,
         except Exception as e:  # noqa: BLE001
             col.error("yfinance US", e, attempted=ds)
 
+    intraday = None
+    if use_intraday:
+        targets, seen = [], {}
+        def add_target(code, market, group):
+            if not code:
+                return
+            if code not in seen:
+                seen[code] = {"code": code, "market": market, "groups": []}
+                targets.append(seen[code])
+            if group not in seen[code]["groups"]:
+                seen[code]["groups"].append(group)
+        for h in holdings_out:
+            add_target(h["code"], h.get("market") or ("otc" if h["code"] == "4991" else "listed"),
+                       "holding")
+        for q in joint_buy_report5:
+            add_target(q["code"], q["market"], "joint_buy_report5")
+        for q in closing_strongest5:
+            add_target(q["code"], q["market"], "closing_strongest5")
+        try:
+            intraday = mis_intraday([(t["code"], t["market"]) for t in targets])
+            groups = {t["code"]: t["groups"] for t in targets}
+            for q in intraday["quotes"]:
+                q["groups"] = groups.get(q["code"], [])
+            col.ok("TWSE MIS intraday", intraday["date"], stale=intraday["stale"])
+        except Exception as e:  # noqa: BLE001
+            col.error("TWSE MIS intraday", e,
+                      attempted=datetime.now(TAIPEI).date().isoformat())
+
     result = {
-        "schema_version": 2,
+        "schema_version": 3,
+        "intraday": intraday,
         "data_date": ds,
         "requested_date": requested.isoformat(),
         "fetched_at": datetime.now(TAIPEI).isoformat(timespec="seconds"),
@@ -651,6 +752,9 @@ def build(requested: date, holdings, use_yf: bool, token: str | None,
                   "joint_buy_report5：報告版篩選（同買+量>=1000 張+站上 MA5/10/20）前 5，"
                   "不足 5 檔不湊數；joint_buy_report_pass_count 為通過總檔數"
                   "（僅計已計算 MA 者）。",
+                  "intraday：TWSE MIS 盤中即時行情（約 5 秒延遲），date 為行情日期，"
+                  "與收盤 data_date 分開判讀；price_source 標示價格來源"
+                  "（last/last_trade/bid_ask_mid/best_bid/best_ask）。",
                   "融資融券於交易日晚間公布；stale=true 表示該區塊為最近已公布日，非 data_date。",
                   "分析參考，非保證獲利。"],
     }
@@ -663,6 +767,8 @@ def main(argv=None):
     p.add_argument("--out", default="data.json")
     p.add_argument("--holdings", default=",".join(DEFAULT_HOLDINGS),
                    help="逗號分隔代號，預設 Lu 的 7 檔持股")
+    p.add_argument("--no-intraday", action="store_true",
+                   help="不抓 TWSE MIS 盤中即時行情（預設抓）")
     p.add_argument("--no-yfinance", action="store_true")
     p.add_argument("--no-finmind", action="store_true")
     p.add_argument("--joint-ma-cap", type=int, default=JOINT_MA_CAP,
@@ -673,7 +779,8 @@ def main(argv=None):
     token = None if a.no_finmind else os.environ.get("FINMIND_TOKEN") or None
     result, col = build(requested, [c.strip() for c in a.holdings.split(",") if c.strip()],
                         use_yf=not a.no_yfinance, token=token,
-                        joint_ma_cap=max(0, a.joint_ma_cap))
+                        joint_ma_cap=max(0, a.joint_ma_cap),
+                        use_intraday=not a.no_intraday)
     if result is None:
         print("錯誤：所有來源皆無資料，未輸出。", file=sys.stderr)
         for e in col.errors:

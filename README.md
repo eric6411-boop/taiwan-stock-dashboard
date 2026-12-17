@@ -45,7 +45,7 @@ FINMIND_TOKEN=你的token python update_data.py      # 選用：FinMind 歷史�
 上櫃歷史的 TPEx `st43` 端點目前常回非 JSON（2026-12-17 實測失敗），
 所以上櫃 MA 實際多由 yfinance（或 FinMind）補上，`errors[]` 會留下紀錄。
 
-## data.json 結構（schema_version 2）
+## data.json 結構（schema_version 3）
 
 ```jsonc
 {
@@ -176,3 +176,24 @@ loadDashboard();
 （瀏覽器會擋 fetch），在此資料夾執行 `python -m http.server 8000` 後開
 `http://localhost:8000/dashboard.html`。讀不到 data.json 時頁面會顯示上述檢查清單。
 手機上表格可橫向捲動。
+
+
+## 盤中即時（intraday）
+
+`update_data.py` 預設另抓 TWSE MIS 即時行情
+（`mis.twse.com.tw/stock/api/getStockInfo.jsp`，約 5 秒延遲），
+寫入頂層 `intraday`：`date`（行情日期）、`fetched_at`、
+`market_status`（`intraday`／`preopen`／`closed`，依台北時間
+09:00–13:30 概略判斷）、`stale`（行情日期非今日）、
+`index`（加權指數開／高／低／目前／昨收／漲跌）與
+`quotes[]`（持股＋報告版 5 檔＋收盤最強 5 檔，去重後以
+`groups` 標分類；每檔含開／高／低／目前／昨收／漲跌幅／
+成交量張／時間）。MIS 無最新成交欄位（`z='-'`）時用最後成交價，
+再退買賣中間價，`price_source` 標示來源。`--no-intraday` 可關閉。
+
+注意：盤中資料與收盤資料分開判讀——`intraday.date` 是今天盤中，
+`data_date` 仍是最近收盤日（法人／融資融券以收盤日為準）。
+GitHub Actions 排程在盤中時段（14:45 前）跑也會帶當日盤中行情；
+要更即時可在 Actions 手動 Run workflow，或本機重跑腳本。
+儀表板頂部「盤中即時」區塊顯示指數卡片與個股盤中表，
+行情非今日時會明確標示。

@@ -87,6 +87,14 @@ footer li{margin:2px 0}
   <div id="state">正在載入 data.json…</div>
   <main id="main" hidden>
 
+    <section id="intraday-section">
+      <h2>盤中即時</h2>
+      <p class="sub" id="intraday-sub"></p>
+      <div class="cards" id="intraday-index"></div>
+      <div class="tblwrap" style="margin-top:12px"><table id="intraday-table"></table></div>
+      <p class="footnote" id="intraday-note"></p>
+    </section>
+
     <section>
       <h2>三大法人合計</h2>
       <p class="sub">上市為買賣超金額（億元）；上櫃為個股加總張數（data.json 未提供上櫃金額）。紅買超、綠賣超。</p>
@@ -191,6 +199,46 @@ function nameCell(r) {
 }
 
 // ---- sections ----
+function renderIntraday(d) {
+  const it = d.intraday;
+  const today = new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Taipei"});
+  if (!it || !it.index) {
+    $("#intraday-sub").textContent = "無盤中即時資料（舊版 data.json 或 MIS 抓取失敗，見上方提示）；下方為收盤資料。";
+    $("#intraday-index").innerHTML = ""; $("#intraday-table").innerHTML = "";
+    $("#intraday-note").textContent = "";
+    return;
+  }
+  const status = {intraday: "盤中", preopen: "盤前", closed: "已收盤"}[it.market_status] || it.market_status;
+  $("#intraday-sub").textContent =
+    `盤中數據日期 ${it.date ?? "—"}（${status}）・抓取 ${(it.fetched_at || "").slice(0, 16).replace("T", " ")}` +
+    `・${it.source || "TWSE MIS"}` +
+    (it.date !== today ? `・注意：非今日（今日 ${today}），為最近交易日行情` : "") +
+    `。與下方收盤資料日期 ${d.data_date ?? "—"} 分開判讀。`;
+  const ix = it.index;
+  const card = (label, v) => `<div class="card"><div class="label">${label}</div><div class="value">${v}</div></div>`;
+  $("#intraday-index").innerHTML =
+    card("加權指數目前", `<span class="${cls(ix.change)}">${fmtPrice(ix.last)}</span>`) +
+    card("漲跌", `<span class="${cls(ix.change)}">${sign(ix.change)}${fmtPrice(ix.change)}（${sign(ix.change_pct)}${fmt(ix.change_pct, 2)}%）</span>`) +
+    card("開盤", fmtPrice(ix.open)) + card("最高", fmtPrice(ix.high)) +
+    card("最低", fmtPrice(ix.low)) +
+    card("昨收", fmtPrice(ix.prev_close)) +
+    card("行情時間", esc(ix.time || "—"));
+  const groupLabel = g => ({holding: "持股", joint_buy_report5: "報告版5", closing_strongest5: "收盤最強5"}[g] || g);
+  const rows = it.quotes || [];
+  const head = `<thead><tr><th class="left">代號 名稱</th><th>目前</th><th>漲跌幅</th>` +
+    `<th>開盤</th><th>最高</th><th>最低</th><th>昨收</th><th>成交量(張)</th><th>時間</th><th class="left">分類</th></tr></thead>`;
+  const body = rows.map(r => `<tr>
+    <td class="left"><span class="code">${esc(r.code)}</span> ${esc(r.name)}${marketTag(r.market)}</td>
+    <td class="${cls(r.change)}"><strong>${fmtPrice(r.last)}</strong></td>
+    <td>${pct(r.change_pct)}</td><td>${fmtPrice(r.open)}</td><td>${fmtPrice(r.high)}</td>
+    <td>${fmtPrice(r.low)}</td><td>${fmtPrice(r.prev_close)}</td>
+    <td>${isNum(r.volume_lots) ? fmt(Math.round(r.volume_lots)) : "—"}</td>
+    <td>${esc(r.time || "—")}</td>
+    <td class="left">${(r.groups || []).map(g => `<span class="tag">${esc(groupLabel(g))}</span>`).join("")}</td></tr>`).join("");
+  $("#intraday-table").innerHTML = head + "<tbody>" + body + "</tbody>";
+  $("#intraday-note").textContent =
+    "價格來源：MIS 最新成交價；無最新成交欄位時用最後成交價（last_trade），再退買賣中間價，欄位 price_source 有標示。MIS 約 5 秒延遲，非逐筆即時。";
+}
 function renderHeader(d) {
   const fetched = (d.fetched_at || "").slice(0, 16).replace("T", " ");
   $("#meta").textContent =
@@ -428,7 +476,7 @@ async function load() {
     const res = await fetch("data.json?t=" + Date.now(), {cache: "no-store"});
     if (!res.ok) throw new Error("HTTP " + res.status);
     const d = await res.json();
-    renderHeader(d); renderBanner(d); renderInstitutional(d);
+    renderHeader(d); renderBanner(d); renderIntraday(d); renderInstitutional(d);
     renderJoint(d); renderClosing(d); renderHoldings(d);
     renderMargin(d); renderUS(d); renderNotes(d);
     $("#state").hidden = true;
