@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股法人籌碼儀表板</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2129; --border:#2b333f;
+  --text:#e6edf3; --muted:#9aa7b4; --up:#ff4d4f; --down:#2ecc71;
+  --flat:#9aa7b4; --accent:#58a6ff; --warn-bg:#3a2d12; --warn-border:#8a6d1f;
+  --warn-text:#f0c75e; --tag-bg:#22314a; --tag-text:#9ecbff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}
+h1{font-size:21px;margin:0}
+.meta{color:var(--muted);font-size:13px}
+.indexbox{margin-left:auto;text-align:right}
+.indexbox .close{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.indexbox .chg{font-size:14px;font-variant-numeric:tabular-nums}
+.banner{display:none;background:var(--warn-bg);border:1px solid var(--warn-border);
+  color:var(--warn-text);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.banner.show{display:block}
+.banner ul{margin:4px 0 0;padding-left:18px}
+section{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;margin-bottom:16px}
+section h2{font-size:16.5px;margin:0 0 4px}
+section .sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.card .label{color:var(--muted);font-size:12.5px}
+.card .value{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .unit{font-size:12px;color:var(--muted);font-weight:400}
+.card .detail{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:12.5px;font-weight:600;background:var(--panel2)}
+th:first-child,td:first-child,th.left,td.left{text-align:left}
+tbody tr:hover{background:rgba(88,166,255,.06)}
+.code{color:var(--muted);font-size:12.5px}
+.badge{display:inline-block;padding:0 6px;border-radius:8px;font-size:11.5px;line-height:18px;
+  border:1px solid var(--border);color:var(--muted);margin-left:3px}
+.badge.on{color:#ffb3b4;border-color:#7a2e30;background:rgba(255,77,79,.12)}
+.badge.off{color:#9fe8c0;border-color:#1f5c3a;background:rgba(46,204,113,.10)}
+.badge.limit{color:#fff;background:var(--up);border-color:var(--up);font-weight:700}
+.badge.thin{color:var(--warn-text);border-color:var(--warn-border);background:var(--warn-bg)}
+.tag{display:inline-block;padding:0 7px;border-radius:8px;font-size:11.5px;line-height:19px;
+  background:var(--tag-bg);color:var(--tag-text);margin:1px 2px 1px 0}
+.tag.neg{background:#3d2226;color:#ffb3b4}
+.tag.pos{background:#17301f;color:#9fe8c0}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:6px 0 10px;cursor:pointer;user-select:none}
+.toggle input{width:17px;height:17px;accent-color:var(--accent)}
+.footnote{color:var(--muted);font-size:12.5px;margin-top:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.indexbox{margin-left:0;text-align:left}}
+.mini{min-width:0}
+.mini table{min-width:340px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 16px;margin-bottom:12px}
+.kv div{font-size:13.5px}
+.kv .k{color:var(--muted);display:block;font-size:12px}
+.kv .v{font-weight:600;font-variant-numeric:tabular-nums}
+#state{padding:40px 16px;text-align:center;color:var(--muted)}
+#state .err{color:var(--warn-text);text-align:left;max-width:640px;margin:0 auto;font-size:14px}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:13px}
+footer{color:var(--muted);font-size:12.5px;margin-top:6px}
+footer li{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>台股法人籌碼儀表板</h1>
+      <div class="meta" id="meta">載入中…</div>
+    </div>
+    <div class="indexbox" id="indexbox"></div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+  <div id="state">正在載入 data.json…</div>
+  <main id="main" hidden>
+
+    <section>
+      <h2>三大法人合計</h2>
+      <p class="sub">上市為買賣超金額（億元）；上櫃為個股加總張數（data.json 未提供上櫃金額）。紅買超、綠賣超。</p>
+      <div class="cards" id="inst-cards"></div>
+    </section>
+
+    <section>
+      <h2>外資投信同買最強 5 檔</h2>
+      <p class="sub" id="joint-sub"></p>
+      <label class="toggle">
+        <input type="checkbox" id="report-filter">
+        報告版篩選（成交量 ≥1,000 張 且站上 MA5／MA10／MA20）
+      </label>
+      <div class="tblwrap"><table id="joint-table"></table></div>
+      <p class="footnote" id="joint-note"></p>
+    </section>
+
+    <section>
+      <h2>當日收盤最強 5 檔</h2>
+      <p class="sub">上市＋上櫃四碼普通股、量 ≥1,000 張，依漲跌幅排序、同幅以成交金額分高下。</p>
+      <div class="tblwrap"><table id="closing-table"></table></div>
+    </section>
+
+    <section>
+      <h2>持股籌碼</h2>
+      <p class="sub">法人單位：張。標籤由當日資料直接判讀（同買／賣超／均線位置），非買賣建議。</p>
+      <div class="tblwrap"><table id="holdings-table"></table></div>
+    </section>
+
+    <section>
+      <h2>上市／上櫃融資融券增減</h2>
+      <p class="sub" id="margin-sub"></p>
+      <div class="grid2">
+        <div class="mini" id="margin-listed"></div>
+        <div class="mini" id="margin-otc"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>美股</h2>
+      <p class="sub">最近一個美股交易日收盤（yfinance，非即時）。</p>
+      <div class="cards" id="us-cards"></div>
+    </section>
+
+    <footer id="notes"></footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const isNum = v => typeof v === "number" && isFinite(v);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- formatting (Taiwan convention: red up / green down) ----
+function fmt(v, digits) {
+  if (!isNum(v)) return "—";
+  return v.toLocaleString("zh-TW", {minimumFractionDigits: digits ?? 0,
+                                    maximumFractionDigits: digits ?? 0});
+}
+function fmtPrice(v) { // prices: up to 2 decimals, trim trailing zeros
+  if (!isNum(v)) return "—";
+  return v.toLocaleString("zh-TW", {minimumFractionDigits: 0, maximumFractionDigits: 2});
+}
+function sign(v) { return isNum(v) && v > 0 ? "+" : ""; }
+function cls(v) { return !isNum(v) || v === 0 ? "flat" : (v > 0 ? "up" : "down"); }
+function pct(v) {
+  if (!isNum(v)) return "—";
+  return `<span class="${cls(v)}">${sign(v)}${fmt(v, 2)}%</span>`;
+}
+function lots(v) { // 張, signed, colored
+  if (!isNum(v)) return "—";
+  return `<span class="${cls(v)}">${sign(v)}${fmt(Math.round(v))}</span>`;
+}
+function yi(v) { // TWD -> 億元, signed, colored
+  if (!isNum(v)) return "—";
+  const x = v / 1e8;
+  return `<span class="${cls(x)}">${sign(x)}${fmt(x, 2)}</span>`;
+}
+function marketTag(m) {
+  return m === "otc" ? '<span class="badge">上櫃</span>'
+       : m === "listed" ? '<span class="badge">上市</span>' : "";
+}
+function maBadges(r) {
+  const one = (label, above, val) => {
+    if (!isNum(val) || above == null) return `<span class="badge">${label} —</span>`;
+    return `<span class="badge ${above ? "on" : "off"}" title="${label} ${fmtPrice(val)}">` +
+           `${label} ${above ? "站上" : "跌破"}</span>`;
+  };
+  return one("MA5", r.above_ma5, r.ma5) + one("MA10", r.above_ma10, r.ma10) +
+         one("MA20", r.above_ma20, r.ma20);
+}
+function maValues(r) {
+  return `${fmtPrice(r.ma5)} / ${fmtPrice(r.ma10)} / ${fmtPrice(r.ma20)}` +
+    (r.ma_source ? `<div class="code">${esc(r.ma_source)}</div>` : "");
+}
+function nameCell(r) {
+  return `<td class="left"><span class="code">${esc(r.code)}</span> ${esc(r.name)}` +
+    marketTag(r.market) +
+    (r.limit_up ? '<span class="badge limit">漲停</span>' : "") + `</td>`;
+}
+
+// ---- sections ----
+function renderHeader(d) {
+  const fetched = (d.fetched_at || "").slice(0, 16).replace("T", " ");
+  $("#meta").textContent =
+    `資料日期 ${d.data_date ?? "—"}（${d.timezone ?? "Asia/Taipei"}）・更新 ${fetched || "—"}` +
+    (d.requested_date && d.requested_date !== d.data_date
+      ? `・要求日期 ${d.requested_date}，取最近交易日` : "");
+  const ix = d.index || {};
+  $("#indexbox").innerHTML =
+    `<div class="meta">${esc(ix.name || "加權指數")}</div>` +
+    `<div class="close ${cls(ix.change)}">${fmtPrice(ix.close)}</div>` +
+    `<div class="chg ${cls(ix.change)}">${sign(ix.change)}${fmtPrice(ix.change)}` +
+    `（${sign(ix.change_pct)}${fmt(ix.change_pct, 2)}%）</div>` +
+    (isNum(ix.turnover_twd)
+      ? `<div class="meta">總成交 ${fmt(ix.turnover_twd / 1e8, 0)} 億元</div>` : "");
+}
+
+function renderBanner(d) {
+  const items = [];
+  (d.errors || []).forEach(e => {
+    items.push(`來源失敗：${esc(e.source)}（${esc(e.error)}）` +
+      (e.last_successful_date ? `，最近成功 ${esc(e.last_successful_date)}` : "，已用備援或留空"));
+  });
+  const stale = Object.entries(d.sources || {}).filter(([, v]) => v && v.stale);
+  stale.forEach(([k, v]) => items.push(`資料非當日：${esc(k)}（${esc(v.data_date ?? "日期不明")}）`));
+  ["listed", "otc"].forEach(m => {
+    const mg = d.margin && d.margin[m];
+    if (mg && mg.stale) items.push(`融資融券（${m === "listed" ? "上市" : "上櫃"}）為最近公布日 ${esc(mg.data_date ?? "")}，非資料日期當日`);
+  });
+  if (!items.length) return;
+  const b = $("#banner");
+  b.innerHTML = `<strong>部分資料未更新或用了備援，請留意：</strong><ul>` +
+    items.map(i => `<li>${i}</li>`).join("") + `</ul>`;
+  b.classList.add("show");
+}
+
+function renderInstitutional(d) {
+  const t = d.institutional_totals || {};
+  const L = t.listed || {};
+  const card = (label, valueHtml, unit, detail) =>
+    `<div class="card"><div class="label">${label}</div>` +
+    `<div class="value">${valueHtml} <span class="unit">${unit}</span></div>` +
+    (detail ? `<div class="detail">${detail}</div>` : "") + `</div>`;
+  let html =
+    card("上市・外資", yi(L.foreign_twd), "億元") +
+    card("上市・投信", yi(L.trust_twd), "億元") +
+    card("上市・自營商", yi(L.dealer_twd), "億元",
+         `自行 ${yi(L.dealer_self_twd)} 億／避險 ${yi(L.dealer_hedge_twd)} 億`) +
+    card("上市・三大法人合計", yi(L.total_twd), "億元");
+  const O = t.otc_computed_lots;
+  if (O) {
+    html +=
+      card("上櫃・外資（個股加總）", lots(O.foreign), "張") +
+      card("上櫃・投信（個股加總）", lots(O.trust), "張") +
+      card("上櫃・自營商（個股加總）", lots(O.dealer), "張");
+  }
+  $("#inst-cards").innerHTML = html;
+}
+
+let jointData = null;
+function renderJoint(d) {
+  jointData = d;
+  const cand = d.joint_buy_candidate_count;
+  $("#joint-sub").textContent =
+    `外資與投信同買，依 min(外資金額, 投信金額) 排序` +
+    (isNum(cand) ? `；全市場同買候選共 ${fmt(cand)} 檔` : "") + "。法人單位：張，金額：億元。";
+  drawJoint();
+}
+function drawJoint() {
+  const d = jointData || {};
+  const rowsAll = d.joint_buy5 || [];
+  const useFilter = $("#report-filter").checked;
+  const pass = r => isNum(r.volume_lots) && r.volume_lots >= 1000 &&
+                    r.above_ma5 === true && r.above_ma10 === true && r.above_ma20 === true;
+  // 報告版優先用後端算好的 joint_buy_report5；舊 data.json 沒有時，
+  // 退回前端篩候選清單，再退回只篩預排前 5 檔（舊行為）。
+  let rows = rowsAll, mode = "top5";
+  if (useFilter) {
+    if (Array.isArray(d.joint_buy_report5)) {
+      rows = d.joint_buy_report5; mode = "report5";
+    } else if (Array.isArray(d.joint_buy_candidates)) {
+      rows = d.joint_buy_candidates.filter(pass).slice(0, 5); mode = "candidates";
+    } else {
+      rows = rowsAll.filter(pass); mode = "legacy";
+    }
+  }
+  const head = `<thead><tr>
+    <th class="left">代號 名稱</th><th>收盤</th><th>漲跌幅</th>
+    <th>外資(張)</th><th>外資金額(億)</th><th>投信(張)</th><th>投信金額(億)</th>
+    <th>自營(張)</th><th>成交量(張)</th><th>MA5/10/20</th><th class="left">均線位置</th>
+    </tr></thead>`;
+  const body = rows.map(r => `<tr>
+    ${nameCell(r)}
+    <td>${fmtPrice(r.close)}</td><td>${pct(r.change_pct)}</td>
+    <td>${lots(r.foreign_lots)}</td><td>${yi(r.foreign_amount_twd)}</td>
+    <td>${lots(r.trust_lots)}</td><td>${yi(r.trust_amount_twd)}</td>
+    <td>${lots(r.dealer_lots)}</td>
+    <td>${fmt(Math.round(r.volume_lots ?? NaN))}` +
+      (r.thin_volume ? '<span class="badge thin">量薄</span>' : "") + `</td>
+    <td>${maValues(r)}</td><td class="left">${maBadges(r)}</td></tr>`).join("");
+  $("#joint-table").innerHTML = head + "<tbody>" +
+    (body || `<tr><td class="left" colspan="11">目前篩選下沒有符合的股票。</td></tr>`) + "</tbody>";
+  const candN = isNum(d.joint_buy_candidate_count) ? fmt(d.joint_buy_candidate_count) : "—";
+  const passN = isNum(d.joint_buy_report_pass_count)
+    ? fmt(d.joint_buy_report_pass_count)
+    : (Array.isArray(d.joint_buy_candidates)
+        ? fmt(d.joint_buy_candidates.filter(pass).length) : "—");
+  if (!useFilter) {
+    $("#joint-note").textContent =
+      `未套用報告版篩選：同買金額排序前 5 檔（候選共 ${candN} 檔），` +
+      `可能含未站上三均線或量薄的股票（見「量薄」標記）。`;
+  } else if (mode === "report5" || mode === "candidates") {
+    $("#joint-note").textContent =
+      `報告版篩選：同買候選 ${candN} 檔中 ${passN} 檔通過（量 ≥1,000 張且站上三均線），` +
+      `依 min(外資金額, 投信金額) 取前 ${rows.length} 檔` +
+      (rows.length < 5 ? "；通過不足 5 檔，不湊數。" : "。") +
+      (isNum(d.joint_buy_ma_cap)
+        ? `MA 計算上限 ${fmt(d.joint_buy_ma_cap)} 檔（優先量 ≥1,000 張者），未計算 MA 者不列入通過。`
+        : "");
+  } else {
+    $("#joint-note").textContent =
+      `報告版篩選套用在舊版 data.json 預排的同買前 5 檔上：${rows.length} / ${rowsAll.length} 檔通過。` +
+      `此 data.json 沒有候選清單，無法補滿 5 檔；重跑新版 update_data.py 即可。`;
+  }
+}
+
+function renderClosing(d) {
+  const rows = d.closing_strongest5 || [];
+  const head = `<thead><tr>
+    <th class="left">代號 名稱</th><th>收盤</th><th>漲跌幅</th>
+    <th>成交量(張)</th><th>成交金額(億)</th>
+    <th>外資(張)</th><th>投信(張)</th><th>自營(張)</th></tr></thead>`;
+  const body = rows.map(r => `<tr>
+    ${nameCell(r)}
+    <td>${fmtPrice(r.close)}</td><td>${pct(r.change_pct)}</td>
+    <td>${isNum(r.volume_lots) ? fmt(Math.round(r.volume_lots)) : "—"}</td>
+    <td>${isNum(r.turnover_twd) ? fmt(r.turnover_twd / 1e8, 1) : "—"}</td>
+    <td>${lots(r.foreign_lots)}</td><td>${lots(r.trust_lots)}</td>
+    <td>${lots(r.dealer_lots)}</td></tr>`).join("");
+  $("#closing-table").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+
+function holdingTags(h) {
+  const tags = [];
+  const f = h.foreign_lots, t = h.trust_lots, dl = h.dealer_lots;
+  if (isNum(f) && isNum(t) && f > 0 && t > 0) tags.push('<span class="tag pos">外資投信同買</span>');
+  if (isNum(f) && isNum(t) && isNum(dl) && f > 0 && t > 0 && dl > 0) tags.push('<span class="tag pos">三法人同買</span>');
+  if (isNum(t) && t < 0) tags.push('<span class="tag neg">投信賣超</span>');
+  if (isNum(f) && f < 0) tags.push('<span class="tag neg">外資賣超</span>');
+  if (h.above_ma5 && h.above_ma10 && h.above_ma20) tags.push('<span class="tag pos">站上三均線</span>');
+  else if (h.above_ma5 === false && h.above_ma10 === false && h.above_ma20 === false)
+    tags.push('<span class="tag neg">三均線下方</span>');
+  if (isNum(h.margin_change_lots) && h.margin_change_lots > 0)
+    tags.push('<span class="tag">融資增加</span>');
+  if (isNum(h.short_change_lots) && h.short_change_lots < 0)
+    tags.push('<span class="tag">融券回補</span>');
+  return tags.join("") || '<span class="code">—</span>';
+}
+function renderHoldings(d) {
+  const rows = d.holdings || [];
+  const head = `<thead><tr>
+    <th class="left">代號 名稱</th><th>收盤</th><th>漲跌幅</th>
+    <th>外資(張)</th><th>投信(張)</th><th>自營(張)</th>
+    <th>MA5/10/20</th><th class="left">均線位置</th>
+    <th>融資增減/餘額(張)</th><th>融券增減/餘額(張)</th>
+    <th class="left">籌碼標籤</th></tr></thead>`;
+  const body = rows.map(h => `<tr>
+    ${nameCell(h)}
+    <td>${fmtPrice(h.close)}</td><td>${pct(h.change_pct)}</td>
+    <td>${lots(h.foreign_lots)}</td><td>${lots(h.trust_lots)}</td><td>${lots(h.dealer_lots)}</td>
+    <td>${maValues(h)}</td><td class="left">${maBadges(h)}</td>
+    <td>${lots(h.margin_change_lots)} / ${isNum(h.margin_balance_lots) ? fmt(h.margin_balance_lots) : "—"}</td>
+    <td>${lots(h.short_change_lots)} / ${isNum(h.short_balance_lots) ? fmt(h.short_balance_lots) : "—"}</td>
+    <td class="left">${holdingTags(h)}</td></tr>`).join("");
+  $("#holdings-table").innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+
+function marginBlock(title, m) {
+  if (!m) return `<h3>${title}</h3><p class="footnote">無資料。</p>`;
+  const t = m.totals || {};
+  const kv = (k, v) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const list = (label, arr, field) => {
+    const rows = (arr || []).map(r => `<tr>
+      <td class="left"><span class="code">${esc(r.code)}</span> ${esc(r.name)}</td>
+      <td>${lots(r[field])}</td>
+      <td>${isNum(r.margin_balance_lots) ? fmt(r.margin_balance_lots) : "—"}</td>
+      <td>${isNum(r.short_balance_lots) ? fmt(r.short_balance_lots) : "—"}</td></tr>`).join("");
+    return `<p class="sub" style="margin-top:12px"><strong>${label}</strong></p>
+      <div class="tblwrap"><table>
+      <thead><tr><th class="left">代號 名稱</th><th>增減(張)</th><th>融資餘額</th><th>融券餘額</th></tr></thead>
+      <tbody>${rows || '<tr><td class="left" colspan="4">無資料</td></tr>'}</tbody></table></div>`;
+  };
+  return `<h3 style="margin:0 0 8px">${title}` +
+    (m.data_date ? ` <span class="code">資料日期 ${esc(m.data_date)}${m.stale ? "（非當日）" : ""}</span>` : "") + `</h3>
+    <div class="kv">
+      ${kv("融資餘額(張)", `${isNum(t.margin_balance_lots) ? fmt(t.margin_balance_lots) : "—"}（${lots(t.margin_change_lots)}）`)}
+      ${kv("融資金額(億元)", isNum(t.margin_amount_twd)
+          ? `${fmt(t.margin_amount_twd / 1e8, 1)}（${yi(t.margin_amount_change_twd)}）` : "—")}
+      ${kv("融資買進/賣出(張)", `${isNum(t.margin_buy_lots) ? fmt(t.margin_buy_lots) : "—"} / ${isNum(t.margin_sell_lots) ? fmt(t.margin_sell_lots) : "—"}`)}
+      ${kv("融券餘額(張)", `${isNum(t.short_balance_lots) ? fmt(t.short_balance_lots) : "—"}（${lots(t.short_change_lots)}）`)}
+      ${kv("券賣/券買回補(張)", `${isNum(t.short_sell_lots) ? fmt(t.short_sell_lots) : "—"} / ${isNum(t.short_cover_lots) ? fmt(t.short_cover_lots) : "—"}`)}
+    </div>` +
+    list("融資增加前 5", m.margin_increase_top5, "margin_change_lots") +
+    list("融資減少前 5", m.margin_decrease_top5, "margin_change_lots") +
+    list("融券增加前 5", m.short_increase_top5, "short_change_lots");
+}
+function renderMargin(d) {
+  const mg = d.margin || {};
+  $("#margin-sub").textContent = "融資融券於交易日晚間公布；若標示非當日，表示用最近已公布日。";
+  $("#margin-listed").innerHTML = marginBlock("上市", mg.listed);
+  $("#margin-otc").innerHTML = marginBlock("上櫃", mg.otc);
+}
+
+function renderUS(d) {
+  const us = d.us_market;
+  if (!us || !Object.keys(us).length) {
+    $("#us-cards").innerHTML = '<p class="footnote">無美股資料（yfinance 未啟用或抓取失敗，見上方提示）。</p>';
+    return;
+  }
+  $("#us-cards").innerHTML = Object.entries(us).map(([sym, v]) =>
+    `<div class="card"><div class="label">${esc(v.name || sym)} <span class="code">${esc(sym)}</span></div>` +
+    `<div class="value ${cls(v.change_pct)}">${fmtPrice(v.close)}</div>` +
+    `<div class="detail">${pct(v.change_pct)}${v.date ? `・${esc(v.date)}` : ""}</div></div>`
+  ).join("");
+}
+
+function renderNotes(d) {
+  const notes = d.notes || [];
+  $("#notes").innerHTML = notes.length
+    ? "<ul>" + notes.map(n => `<li>${esc(n)}</li>`).join("") + "</ul>" : "";
+}
+
+// ---- load ----
+async function load() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now(), {cache: "no-store"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    renderHeader(d); renderBanner(d); renderInstitutional(d);
+    renderJoint(d); renderClosing(d); renderHoldings(d);
+    renderMargin(d); renderUS(d); renderNotes(d);
+    $("#state").hidden = true;
+    $("#main").hidden = false;
+  } catch (err) {
+    $("#state").innerHTML = `<div class="err">
+      <p><strong>讀不到 data.json</strong>（${esc(err.message)}）。請確認：</p>
+      <ul>
+        <li><code>dashboard.html</code> 與 <code>data.json</code> 放在同一個資料夾（或同一個 GitHub Pages repo）。</li>
+        <li>用 http 方式開啟，不要直接用 <code>file://</code> 開檔案——瀏覽器會擋下 fetch。
+            本機測試可在此資料夾執行 <code>python -m http.server 8000</code>，
+            再開 <code>http://localhost:8000/dashboard.html</code>。</li>
+        <li>先跑一次 <code>python update_data.py</code> 產生最新的 data.json。</li>
+      </ul></div>`;
+  }
+}
+$("#report-filter").addEventListener("change", drawJoint);
+load();
+</script>
+</body>
+</html>
