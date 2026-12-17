@@ -2,7 +2,7 @@
   "schema_version": 2,
   "data_date": "2026-12-16",
   "requested_date": "2026-12-17",
-  "fetched_at": "2026-12-17T12:13:55+08:00",
+  "fetched_at": "2026-12-17T12:38:37+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -2955,7 +2955,7 @@
   "us_market": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 47916.4,
+      "close": 47916.42,
       "date": "2026-12-16",
       "change_pct": 0.43
     },
