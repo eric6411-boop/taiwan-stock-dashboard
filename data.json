@@ -2,9 +2,9 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-17",
-    "fetched_at": "2026-12-17T23:57:01+08:00",
+    "fetched_at": "2026-12-18T03:22:18+08:00",
     "market_status": "closed",
-    "stale": false,
+    "stale": true,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
     "index": {
       "code": "t00",
@@ -313,8 +313,8 @@
     ]
   },
   "data_date": "2026-12-17",
-  "requested_date": "2026-12-17",
-  "fetched_at": "2026-12-17T23:57:01+08:00",
+  "requested_date": "2026-12-18",
+  "fetched_at": "2026-12-18T03:22:18+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -1193,12 +1193,12 @@
       "trust_amount_twd": 60451428,
       "rank_amount_twd": 60451428,
       "thin_volume": false,
-      "ma5": 133.2,
-      "ma10": 131.15,
-      "ma20": 128.05,
+      "ma5": 133.8,
+      "ma10": 130.55,
+      "ma20": 127.95,
       "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-17",
+      "history_days": 61,
+      "history_last_date": "2026-12-16",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -3059,12 +3059,12 @@
       "margin_balance_lots": 5572.0,
       "short_change_lots": 9.0,
       "short_balance_lots": 38.0,
-      "ma5": 229.1,
-      "ma10": 247.65,
-      "ma20": 255.88,
+      "ma5": 234.9,
+      "ma10": 254.15,
+      "ma20": 257.4,
       "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-17",
+      "history_days": 61,
+      "history_last_date": "2026-12-16",
       "above_ma5": true,
       "above_ma10": false,
       "above_ma20": false,
@@ -3075,33 +3075,33 @@
   "us_market": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 48637.27,
+      "close": 48849.28,
       "date": "2026-12-17",
-      "change_pct": 1.5
+      "change_pct": 1.95
     },
     "^GSPC": {
       "name": "S&P 500",
-      "close": 7131.01,
+      "close": 7174.27,
       "date": "2026-12-17",
-      "change_pct": 2.25
+      "change_pct": 2.87
     },
     "^IXIC": {
       "name": "Nasdaq",
-      "close": 24148.63,
+      "close": 24345.99,
       "date": "2026-12-17",
-      "change_pct": 2.99
+      "change_pct": 3.83
     },
     "^SOX": {
       "name": "費城半導體",
-      "close": 9940.33,
+      "close": 10062.84,
       "date": "2026-12-17",
-      "change_pct": 6.09
+      "change_pct": 7.39
     },
     "TSM": {
       "name": "台積電 ADR",
-      "close": 351.61,
+      "close": 354.53,
       "date": "2026-12-17",
-      "change_pct": 5.46
+      "change_pct": 6.34
     }
   },
   "sources": {
@@ -3139,7 +3139,7 @@
     },
     "TWSE MIS intraday": {
       "data_date": "2026-12-17",
-      "stale": false
+      "stale": true
     }
   },
   "errors": [
