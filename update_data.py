@@ -137,6 +137,7 @@ def twse_mi_index(d: date):
                     index["stock_turnover_twd"] = num(r[1])
     if not closes:
         raise ValueError("MI_INDEX 無收盤行情（可能非交易日）")
+    sectors = [s for s in sectors if s["change_pct"] is not None]
     sectors.sort(key=lambda s: s["change_pct"], reverse=True)
     return index, sectors, closes
 
@@ -566,7 +567,11 @@ def build(requested: date, holdings, use_yf: bool, token: str | None,
                 col.error("TWSE MI_INDEX", e, attempted=requested.isoformat())
     if data_date is None:
         return None, col
-    col.ok("TWSE MI_INDEX", data_date.isoformat())
+    if data_date != requested and requested.weekday() < 5:
+        col.error("TWSE MI_INDEX fallback",
+                  f"requested {requested} 無法取得，退回 {data_date}",
+                  attempted=requested.isoformat(), last_ok=data_date.isoformat())
+    col.ok("TWSE MI_INDEX", data_date.isoformat(), stale=data_date != requested)
     ds = data_date.isoformat()
 
     otc = {}
