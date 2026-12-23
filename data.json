@@ -2,7 +2,7 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-23",
-    "fetched_at": "2026-12-23T19:39:47+08:00",
+    "fetched_at": "2026-12-23T22:27:09+08:00",
     "market_status": "closed",
     "stale": false,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
@@ -290,44 +290,6 @@
         ]
       },
       {
-        "code": "6588",
-        "name": "東典光電",
-        "market": "otc",
-        "date": "2026-12-23",
-        "time": "13:30:00",
-        "open": 82.2,
-        "high": 90.4,
-        "low": 81.3,
-        "last": 90.4,
-        "price_source": "last",
-        "prev_close": 82.2,
-        "change": 8.2,
-        "change_pct": 9.98,
-        "volume_lots": 6798.0,
-        "groups": [
-          "closing_strongest5"
-        ]
-      },
-      {
-        "code": "8272",
-        "name": "全景軟體",
-        "market": "otc",
-        "date": "2026-12-23",
-        "time": "13:30:00",
-        "open": 200.5,
-        "high": 220.5,
-        "low": 196.0,
-        "last": 220.5,
-        "price_source": "last",
-        "prev_close": 200.5,
-        "change": 20.0,
-        "change_pct": 9.98,
-        "volume_lots": 972.0,
-        "groups": [
-          "closing_strongest5"
-        ]
-      },
-      {
         "code": "5203",
         "name": "訊連",
         "market": "listed",
@@ -345,12 +307,50 @@
         "groups": [
           "closing_strongest5"
         ]
+      },
+      {
+        "code": "2349",
+        "name": "錸德",
+        "market": "listed",
+        "date": "2026-12-23",
+        "time": "13:30:00",
+        "open": 8.6,
+        "high": 9.51,
+        "low": 8.41,
+        "last": 9.51,
+        "price_source": "last",
+        "prev_close": 8.65,
+        "change": 0.86,
+        "change_pct": 9.94,
+        "volume_lots": 4498.0,
+        "groups": [
+          "closing_strongest5"
+        ]
+      },
+      {
+        "code": "7765",
+        "name": "中華資安",
+        "market": "listed",
+        "date": "2026-12-23",
+        "time": "13:30:00",
+        "open": 635.0,
+        "high": 675.0,
+        "low": 628.0,
+        "last": 675.0,
+        "price_source": "last",
+        "prev_close": 614.0,
+        "change": 61.0,
+        "change_pct": 9.93,
+        "volume_lots": 15189.0,
+        "groups": [
+          "closing_strongest5"
+        ]
       }
     ]
   },
   "data_date": "2026-12-23",
   "requested_date": "2026-12-23",
-  "fetched_at": "2026-12-23T19:39:47+08:00",
+  "fetched_at": "2026-12-23T22:27:09+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -434,18 +434,14 @@
   },
   "institutional_totals": {
     "listed": {
-      "foreign_twd": 10389538070.0,
-      "trust_twd": -7718967377.0,
+      "foreign_twd": 10437493070.0,
+      "trust_twd": -9511529290.0,
       "dealer_twd": -5874529345.0,
       "dealer_self_twd": -3593278507.0,
       "dealer_hedge_twd": -2281250838.0,
-      "total_twd": -3203958652.0
+      "total_twd": -4948565565.0
     },
-    "otc_computed_lots": {
-      "foreign": -26673.6,
-      "trust": -1502.5,
-      "dealer": 3786.1
-    }
+    "otc_computed_lots": null
   },
   "closing_strongest5": [
     {
@@ -483,40 +479,6 @@
       "dealer_lots": 1.2
     },
     {
-      "code": "6588",
-      "name": "東典光電",
-      "market": "otc",
-      "close": 90.4,
-      "change": 8.2,
-      "change_pct": 9.98,
-      "open": 82.2,
-      "high": 90.4,
-      "low": 81.3,
-      "volume_lots": 6856.5,
-      "turnover_twd": 592549674.0,
-      "limit_up": true,
-      "foreign_lots": -272.6,
-      "trust_lots": 0,
-      "dealer_lots": 3.5
-    },
-    {
-      "code": "8272",
-      "name": "全景軟體",
-      "market": "otc",
-      "close": 220.5,
-      "change": 20.0,
-      "change_pct": 9.98,
-      "open": 200.5,
-      "high": 220.5,
-      "low": 196.0,
-      "volume_lots": 1011.1,
-      "turnover_twd": 216621107.0,
-      "limit_up": true,
-      "foreign_lots": 38.7,
-      "trust_lots": 0,
-      "dealer_lots": 6
-    },
-    {
       "code": "5203",
       "name": "訊連",
       "market": "listed",
@@ -532,6 +494,40 @@
       "foreign_lots": 743.2,
       "trust_lots": 0,
       "dealer_lots": -0.2
+    },
+    {
+      "code": "2349",
+      "name": "錸德",
+      "market": "listed",
+      "close": 9.51,
+      "change": 0.86,
+      "change_pct": 9.94,
+      "open": 8.6,
+      "high": 9.51,
+      "low": 8.41,
+      "volume_lots": 4532.5,
+      "turnover_twd": 42588384.0,
+      "limit_up": true,
+      "foreign_lots": 150.1,
+      "trust_lots": 0,
+      "dealer_lots": 3
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "market": "listed",
+      "close": 675.0,
+      "change": 61.0,
+      "change_pct": 9.93,
+      "open": 635.0,
+      "high": 675.0,
+      "low": 628.0,
+      "volume_lots": 15462.2,
+      "turnover_twd": 10100670477.0,
+      "limit_up": true,
+      "foreign_lots": -313.7,
+      "trust_lots": 0,
+      "dealer_lots": 26.5
     }
   ],
   "joint_buy5": [
@@ -549,11 +545,11 @@
       "turnover_twd": 15980902170.0,
       "limit_up": false,
       "foreign_lots": 998.4,
-      "trust_lots": 359.3,
+      "trust_lots": 771.3,
       "dealer_lots": 33.3,
       "foreign_amount_twd": 1442656210,
-      "trust_amount_twd": 519182720,
-      "rank_amount_twd": 519182720,
+      "trust_amount_twd": 1114522720,
+      "rank_amount_twd": 1114522720,
       "thin_volume": false,
       "ma5": 1309.0,
       "ma10": 1279.5,
@@ -711,11 +707,11 @@
       "turnover_twd": 15980902170.0,
       "limit_up": false,
       "foreign_lots": 998.4,
-      "trust_lots": 359.3,
+      "trust_lots": 771.3,
       "dealer_lots": 33.3,
       "foreign_amount_twd": 1442656210,
-      "trust_amount_twd": 519182720,
-      "rank_amount_twd": 519182720,
+      "trust_amount_twd": 1114522720,
+      "rank_amount_twd": 1114522720,
       "thin_volume": false,
       "ma5": 1309.0,
       "ma10": 1279.5,
@@ -954,38 +950,6 @@
       "ma_note": null
     },
     {
-      "code": "3406",
-      "name": "玉晶光",
-      "market": "listed",
-      "close": 655.0,
-      "change": -55.0,
-      "change_pct": -7.75,
-      "open": 704.0,
-      "high": 711.0,
-      "low": 644.0,
-      "volume_lots": 2652.2,
-      "turnover_twd": 1783189210.0,
-      "limit_up": false,
-      "foreign_lots": 112.7,
-      "trust_lots": 87,
-      "dealer_lots": -58.7,
-      "foreign_amount_twd": 73846665,
-      "trust_amount_twd": 56985000,
-      "rank_amount_twd": 56985000,
-      "thin_volume": false,
-      "ma5": 681.8,
-      "ma10": 659.6,
-      "ma20": 709.05,
-      "ma_source": "TWSE STOCK_DAY",
-      "history_days": 38,
-      "history_last_date": "2026-12-23",
-      "above_ma5": false,
-      "above_ma10": false,
-      "above_ma20": false,
-      "ma_computed": true,
-      "ma_note": null
-    },
-    {
       "code": "2609",
       "name": "陽明",
       "market": "listed",
@@ -1146,6 +1110,38 @@
       "ma_note": null
     },
     {
+      "code": "1795",
+      "name": "美時",
+      "market": "listed",
+      "close": 183.0,
+      "change": 2.5,
+      "change_pct": 1.39,
+      "open": 180.5,
+      "high": 185.5,
+      "low": 177.0,
+      "volume_lots": 1997.4,
+      "turnover_twd": 364199757.0,
+      "limit_up": false,
+      "foreign_lots": 237.3,
+      "trust_lots": 97,
+      "dealer_lots": 1.6,
+      "foreign_amount_twd": 43420044,
+      "trust_amount_twd": 17751000,
+      "rank_amount_twd": 17751000,
+      "thin_volume": false,
+      "ma5": 176.0,
+      "ma10": 156.5,
+      "ma20": 132.03,
+      "ma_source": "TWSE STOCK_DAY",
+      "history_days": 38,
+      "history_last_date": "2026-12-23",
+      "above_ma5": true,
+      "above_ma10": true,
+      "above_ma20": true,
+      "ma_computed": true,
+      "ma_note": null
+    },
+    {
       "code": "3029",
       "name": "零壹",
       "market": "listed",
@@ -1210,38 +1206,6 @@
       "ma_note": null
     },
     {
-      "code": "8299",
-      "name": "群聯",
-      "market": "otc",
-      "close": 1560.0,
-      "change": -40.0,
-      "change_pct": -2.5,
-      "open": 1615.0,
-      "high": 1625.0,
-      "low": 1560.0,
-      "volume_lots": 2315.6,
-      "turnover_twd": 3671285135.0,
-      "limit_up": false,
-      "foreign_lots": 248.5,
-      "trust_lots": 7,
-      "dealer_lots": -140.4,
-      "foreign_amount_twd": 387661560,
-      "trust_amount_twd": 10920000,
-      "rank_amount_twd": 10920000,
-      "thin_volume": false,
-      "ma5": 1551.0,
-      "ma10": 1543.5,
-      "ma20": 1631.5,
-      "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-23",
-      "above_ma5": true,
-      "above_ma10": true,
-      "above_ma20": false,
-      "ma_computed": true,
-      "ma_note": null
-    },
-    {
       "code": "2615",
       "name": "萬海",
       "market": "listed",
@@ -1274,38 +1238,6 @@
       "ma_note": null
     },
     {
-      "code": "6488",
-      "name": "環球晶",
-      "market": "otc",
-      "close": 516.0,
-      "change": -34.0,
-      "change_pct": -6.18,
-      "open": 566.0,
-      "high": 566.0,
-      "low": 515.0,
-      "volume_lots": 6597.4,
-      "turnover_twd": 3536559750.0,
-      "limit_up": false,
-      "foreign_lots": 471.4,
-      "trust_lots": 18,
-      "dealer_lots": -346.2,
-      "foreign_amount_twd": 243218148,
-      "trust_amount_twd": 9288000,
-      "rank_amount_twd": 9288000,
-      "thin_volume": false,
-      "ma5": 539.4,
-      "ma10": 522.7,
-      "ma20": 539.25,
-      "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-23",
-      "above_ma5": false,
-      "above_ma10": false,
-      "above_ma20": false,
-      "ma_computed": true,
-      "ma_note": null
-    },
-    {
       "code": "8081",
       "name": "致新",
       "market": "listed",
@@ -1334,38 +1266,6 @@
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
-      "ma_computed": true,
-      "ma_note": null
-    },
-    {
-      "code": "5904",
-      "name": "寶雅*",
-      "market": "otc",
-      "close": 60.2,
-      "change": 1.6,
-      "change_pct": 2.73,
-      "open": 58.6,
-      "high": 60.9,
-      "low": 58.3,
-      "volume_lots": 3006.8,
-      "turnover_twd": 179380058.0,
-      "limit_up": false,
-      "foreign_lots": 407.4,
-      "trust_lots": 97,
-      "dealer_lots": -36.0,
-      "foreign_amount_twd": 24524396,
-      "trust_amount_twd": 5839400,
-      "rank_amount_twd": 5839400,
-      "thin_volume": false,
-      "ma5": 59.52,
-      "ma10": 61.9,
-      "ma20": 65.77,
-      "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-23",
-      "above_ma5": true,
-      "above_ma10": false,
-      "above_ma20": false,
       "ma_computed": true,
       "ma_note": null
     },
@@ -1626,38 +1526,6 @@
       "ma_note": null
     },
     {
-      "code": "3227",
-      "name": "原相",
-      "market": "otc",
-      "close": 206.0,
-      "change": -3.5,
-      "change_pct": -1.67,
-      "open": 209.0,
-      "high": 211.0,
-      "low": 202.0,
-      "volume_lots": 2417.7,
-      "turnover_twd": 498905386.0,
-      "limit_up": false,
-      "foreign_lots": 214.7,
-      "trust_lots": 6,
-      "dealer_lots": 14.9,
-      "foreign_amount_twd": 44236028,
-      "trust_amount_twd": 1236000,
-      "rank_amount_twd": 1236000,
-      "thin_volume": false,
-      "ma5": 200.8,
-      "ma10": 193.2,
-      "ma20": 190.93,
-      "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-23",
-      "above_ma5": true,
-      "above_ma10": true,
-      "above_ma20": true,
-      "ma_computed": true,
-      "ma_note": null
-    },
-    {
       "code": "3030",
       "name": "德律",
       "market": "listed",
@@ -1850,7 +1718,7 @@
       "ma_note": null
     }
   ],
-  "joint_buy_candidate_count": 36,
+  "joint_buy_candidate_count": 32,
   "joint_buy_report5": [
     {
       "code": "6446",
@@ -1866,11 +1734,11 @@
       "turnover_twd": 15980902170.0,
       "limit_up": false,
       "foreign_lots": 998.4,
-      "trust_lots": 359.3,
+      "trust_lots": 771.3,
       "dealer_lots": 33.3,
       "foreign_amount_twd": 1442656210,
-      "trust_amount_twd": 519182720,
-      "rank_amount_twd": 519182720,
+      "trust_amount_twd": 1114522720,
+      "rank_amount_twd": 1114522720,
       "thin_volume": false,
       "ma5": 1309.0,
       "ma10": 1279.5,
@@ -2014,262 +1882,262 @@
     }
   ],
   "joint_buy_report_pass_count": 12,
-  "joint_buy_eligible_count": 26,
+  "joint_buy_eligible_count": 22,
   "joint_buy_ma_cap": 40,
-  "joint_buy_ma_computed_count": 36,
-  "joint_buy_eligible_ma_computed_count": 26,
+  "joint_buy_ma_computed_count": 32,
+  "joint_buy_eligible_ma_computed_count": 22,
   "margin": {
     "listed": {
-      "data_date": "2026-12-22",
-      "stale": true,
+      "data_date": "2026-12-23",
+      "stale": false,
       "totals": {
-        "margin_balance_lots": 8503634.0,
-        "margin_change_lots": 38891.0,
-        "margin_buy_lots": 299735.0,
-        "margin_sell_lots": 251449.0,
-        "margin_amount_twd": 424333126000.0,
-        "margin_amount_change_twd": 327416000.0,
-        "short_balance_lots": 210009.0,
-        "short_change_lots": 17033.0,
-        "short_sell_lots": 33879.0,
-        "short_cover_lots": 14223.0
+        "margin_balance_lots": 8563149.0,
+        "margin_change_lots": 59519.0,
+        "margin_buy_lots": 339942.0,
+        "margin_sell_lots": 273079.0,
+        "margin_amount_twd": 420230102000.0,
+        "margin_amount_change_twd": -4103024000.0,
+        "short_balance_lots": 225216.0,
+        "short_change_lots": 15207.0,
+        "short_sell_lots": 43031.0,
+        "short_cover_lots": 24988.0
       },
       "margin_increase_top5": [
         {
-          "code": "2464",
-          "name": "盟立",
-          "margin_change_lots": 2514.0,
-          "margin_balance_lots": 18016.0,
-          "short_balance_lots": 720.0
-        },
-        {
-          "code": "4906",
-          "name": "正文",
-          "margin_change_lots": 1735.0,
-          "margin_balance_lots": 28269.0,
-          "short_balance_lots": 772.0
-        },
-        {
-          "code": "4916",
-          "name": "事欣科",
-          "margin_change_lots": 1545.0,
-          "margin_balance_lots": 16730.0,
-          "short_balance_lots": 4149.0
-        },
-        {
-          "code": "4919",
-          "name": "新唐",
-          "margin_change_lots": 1243.0,
-          "margin_balance_lots": 10935.0,
-          "short_balance_lots": 743.0
-        },
-        {
-          "code": "2880",
-          "name": "華南金",
-          "margin_change_lots": 1227.0,
-          "margin_balance_lots": 3804.0,
-          "short_balance_lots": 51.0
-        }
-      ],
-      "margin_decrease_top5": [
-        {
-          "code": "2027",
-          "name": "大成鋼",
-          "margin_change_lots": -4716.0,
-          "margin_balance_lots": 14605.0,
-          "short_balance_lots": 149.0
-        },
-        {
-          "code": "3231",
-          "name": "緯創",
-          "margin_change_lots": -2657.0,
-          "margin_balance_lots": 37927.0,
-          "short_balance_lots": 520.0
-        },
-        {
-          "code": "6770",
-          "name": "力積電",
-          "margin_change_lots": -1432.0,
-          "margin_balance_lots": 101064.0,
-          "short_balance_lots": 1661.0
-        },
-        {
-          "code": "3481",
-          "name": "群創",
-          "margin_change_lots": -1402.0,
-          "margin_balance_lots": 212954.0,
-          "short_balance_lots": 1528.0
+          "code": "3704",
+          "name": "合勤控",
+          "margin_change_lots": 1266.0,
+          "margin_balance_lots": 14579.0,
+          "short_balance_lots": 848.0
         },
         {
           "code": "2344",
           "name": "華邦電",
-          "margin_change_lots": -1339.0,
-          "margin_balance_lots": 79137.0,
-          "short_balance_lots": 4404.0
+          "margin_change_lots": 1103.0,
+          "margin_balance_lots": 80240.0,
+          "short_balance_lots": 3448.0
+        },
+        {
+          "code": "2905",
+          "name": "三商",
+          "margin_change_lots": 1001.0,
+          "margin_balance_lots": 3832.0,
+          "short_balance_lots": 0.0
+        },
+        {
+          "code": "9933",
+          "name": "中鼎",
+          "margin_change_lots": 983.0,
+          "margin_balance_lots": 17532.0,
+          "short_balance_lots": 4633.0
+        },
+        {
+          "code": "2324",
+          "name": "仁寶",
+          "margin_change_lots": 971.0,
+          "margin_balance_lots": 46611.0,
+          "short_balance_lots": 492.0
+        }
+      ],
+      "margin_decrease_top5": [
+        {
+          "code": "2464",
+          "name": "盟立",
+          "margin_change_lots": -2752.0,
+          "margin_balance_lots": 15264.0,
+          "short_balance_lots": 500.0
+        },
+        {
+          "code": "3605",
+          "name": "宏致",
+          "margin_change_lots": -1901.0,
+          "margin_balance_lots": 9239.0,
+          "short_balance_lots": 144.0
+        },
+        {
+          "code": "2534",
+          "name": "宏盛",
+          "margin_change_lots": -1897.0,
+          "margin_balance_lots": 5503.0,
+          "short_balance_lots": 0.0
+        },
+        {
+          "code": "3715",
+          "name": "定穎投控",
+          "margin_change_lots": -1817.0,
+          "margin_balance_lots": 34174.0,
+          "short_balance_lots": 608.0
+        },
+        {
+          "code": "2355",
+          "name": "敬鵬",
+          "margin_change_lots": -1111.0,
+          "margin_balance_lots": 21824.0,
+          "short_balance_lots": 289.0
         }
       ],
       "short_increase_top5": [
         {
           "code": "1802",
           "name": "台玻",
-          "short_change_lots": 2942.0,
-          "margin_balance_lots": 59874.0,
-          "short_balance_lots": 8330.0
+          "short_change_lots": 7303.0,
+          "margin_balance_lots": 59751.0,
+          "short_balance_lots": 15633.0
         },
         {
-          "code": "4906",
-          "name": "正文",
-          "short_change_lots": 663.0,
-          "margin_balance_lots": 28269.0,
-          "short_balance_lots": 772.0
+          "code": "6770",
+          "name": "力積電",
+          "short_change_lots": 1003.0,
+          "margin_balance_lots": 101138.0,
+          "short_balance_lots": 2664.0
         },
         {
-          "code": "2316",
-          "name": "楠梓電",
-          "short_change_lots": 420.0,
-          "margin_balance_lots": 3088.0,
-          "short_balance_lots": 1254.0
+          "code": "2886",
+          "name": "兆豐金",
+          "short_change_lots": 945.0,
+          "margin_balance_lots": 2267.0,
+          "short_balance_lots": 1023.0
         },
         {
           "code": "3706",
           "name": "神達",
-          "short_change_lots": 419.0,
-          "margin_balance_lots": 18103.0,
-          "short_balance_lots": 1382.0
+          "short_change_lots": 856.0,
+          "margin_balance_lots": 17420.0,
+          "short_balance_lots": 2238.0
         },
         {
-          "code": "5388",
-          "name": "中磊",
-          "short_change_lots": 354.0,
-          "margin_balance_lots": 10984.0,
-          "short_balance_lots": 413.0
+          "code": "2409",
+          "name": "友達",
+          "short_change_lots": 815.0,
+          "margin_balance_lots": 217902.0,
+          "short_balance_lots": 14883.0
         }
       ]
     },
     "otc": {
-      "data_date": "2026-12-22",
-      "stale": true,
+      "data_date": "2026-12-23",
+      "stale": false,
       "totals": {
-        "margin_balance_lots": 1915593.0,
-        "margin_change_lots": 1898.0,
-        "margin_buy_lots": 58159.0,
-        "margin_sell_lots": 49777.0,
-        "short_balance_lots": 27906.0,
-        "short_change_lots": 871.0,
-        "short_sell_lots": 3698.0,
-        "short_cover_lots": 2060.0,
-        "margin_amount_twd": 132259517000.0,
-        "margin_amount_change_twd": 755835000.0
+        "margin_balance_lots": 1914680.0,
+        "margin_change_lots": -912.0,
+        "margin_buy_lots": 53558.0,
+        "margin_sell_lots": 51769.0,
+        "short_balance_lots": 26346.0,
+        "short_change_lots": -1560.0,
+        "short_sell_lots": 2303.0,
+        "short_cover_lots": 2846.0,
+        "margin_amount_twd": 131888006000.0,
+        "margin_amount_change_twd": -371511000.0
       },
       "margin_increase_top5": [
         {
-          "code": "5490",
-          "name": "同亨",
-          "margin_change_lots": 1208.0,
-          "margin_balance_lots": 7185.0,
-          "short_balance_lots": 571.0
-        },
-        {
           "code": "6245",
           "name": "立端",
-          "margin_change_lots": 1208.0,
-          "margin_balance_lots": 9761.0,
-          "short_balance_lots": 502.0
+          "margin_change_lots": 2754.0,
+          "margin_balance_lots": 12515.0,
+          "short_balance_lots": 436.0
         },
         {
-          "code": "8050",
-          "name": "廣積",
-          "margin_change_lots": 968.0,
-          "margin_balance_lots": 5662.0,
-          "short_balance_lots": 607.0
+          "code": "4979",
+          "name": "華星光",
+          "margin_change_lots": 613.0,
+          "margin_balance_lots": 11821.0,
+          "short_balance_lots": 187.0
         },
         {
-          "code": "6163",
-          "name": "華電網",
-          "margin_change_lots": 696.0,
-          "margin_balance_lots": 14750.0,
-          "short_balance_lots": 201.0
+          "code": "8069",
+          "name": "元太",
+          "margin_change_lots": 474.0,
+          "margin_balance_lots": 12542.0,
+          "short_balance_lots": 25.0
         },
         {
-          "code": "7777",
-          "name": "能率亞洲",
-          "margin_change_lots": 532.0,
-          "margin_balance_lots": 3782.0,
-          "short_balance_lots": 71.0
+          "code": "3105",
+          "name": "穩懋",
+          "margin_change_lots": 473.0,
+          "margin_balance_lots": 41463.0,
+          "short_balance_lots": 880.0
+        },
+        {
+          "code": "6148",
+          "name": "驊宏資",
+          "margin_change_lots": 433.0,
+          "margin_balance_lots": 3427.0,
+          "short_balance_lots": 236.0
         }
       ],
       "margin_decrease_top5": [
         {
-          "code": "8415",
-          "name": "大國鋼",
-          "margin_change_lots": -3085.0,
-          "margin_balance_lots": 1853.0,
-          "short_balance_lots": 79.0
+          "code": "6147",
+          "name": "頎邦",
+          "margin_change_lots": -1869.0,
+          "margin_balance_lots": 22436.0,
+          "short_balance_lots": 93.0
         },
         {
-          "code": "3105",
-          "name": "穩懋",
-          "margin_change_lots": -1587.0,
-          "margin_balance_lots": 40990.0,
-          "short_balance_lots": 1154.0
+          "code": "8932",
+          "name": "智通*",
+          "margin_change_lots": -1216.0,
+          "margin_balance_lots": 29637.0,
+          "short_balance_lots": 52.0
         },
         {
-          "code": "4953",
-          "name": "緯致",
-          "margin_change_lots": -482.0,
-          "margin_balance_lots": 1033.0,
-          "short_balance_lots": 5.0
+          "code": "6163",
+          "name": "華電網",
+          "margin_change_lots": -864.0,
+          "margin_balance_lots": 13886.0,
+          "short_balance_lots": 213.0
         },
         {
-          "code": "1815",
-          "name": "富喬",
-          "margin_change_lots": -324.0,
-          "margin_balance_lots": 36475.0,
-          "short_balance_lots": 634.0
+          "code": "8050",
+          "name": "廣積",
+          "margin_change_lots": -686.0,
+          "margin_balance_lots": 4976.0,
+          "short_balance_lots": 574.0
         },
         {
-          "code": "6697",
-          "name": "東捷資訊",
-          "margin_change_lots": -324.0,
-          "margin_balance_lots": 829.0,
-          "short_balance_lots": 248.0
+          "code": "7777",
+          "name": "能率亞洲",
+          "margin_change_lots": -522.0,
+          "margin_balance_lots": 3260.0,
+          "short_balance_lots": 44.0
         }
       ],
       "short_increase_top5": [
         {
-          "code": "8050",
-          "name": "廣積",
-          "short_change_lots": 453.0,
-          "margin_balance_lots": 5662.0,
-          "short_balance_lots": 607.0
+          "code": "8390",
+          "name": "金益鼎",
+          "short_change_lots": 127.0,
+          "margin_balance_lots": 1985.0,
+          "short_balance_lots": 295.0
         },
         {
           "code": "3260",
           "name": "威剛",
-          "short_change_lots": 217.0,
-          "margin_balance_lots": 11276.0,
-          "short_balance_lots": 4878.0
+          "short_change_lots": 122.0,
+          "margin_balance_lots": 11050.0,
+          "short_balance_lots": 5000.0
         },
         {
-          "code": "5212",
-          "name": "凌網",
-          "short_change_lots": 215.0,
-          "margin_balance_lots": 485.0,
-          "short_balance_lots": 228.0
+          "code": "3374",
+          "name": "精材",
+          "short_change_lots": 113.0,
+          "margin_balance_lots": 13994.0,
+          "short_balance_lots": 203.0
         },
         {
-          "code": "3105",
-          "name": "穩懋",
-          "short_change_lots": 172.0,
-          "margin_balance_lots": 40990.0,
-          "short_balance_lots": 1154.0
+          "code": "6588",
+          "name": "東典光電",
+          "short_change_lots": 111.0,
+          "margin_balance_lots": 2094.0,
+          "short_balance_lots": 155.0
         },
         {
-          "code": "6697",
-          "name": "東捷資訊",
-          "short_change_lots": 155.0,
-          "margin_balance_lots": 829.0,
-          "short_balance_lots": 248.0
+          "code": "6148",
+          "name": "驊宏資",
+          "short_change_lots": 75.0,
+          "margin_balance_lots": 3427.0,
+          "short_balance_lots": 236.0
         }
       ]
     }
@@ -2289,12 +2157,12 @@
       "turnover_twd": 13755479805.0,
       "limit_up": false,
       "foreign_lots": 139.6,
-      "trust_lots": -41,
+      "trust_lots": -108,
       "dealer_lots": -64.7,
-      "margin_change_lots": -121.0,
-      "margin_balance_lots": 3961.0,
-      "short_change_lots": 0.0,
-      "short_balance_lots": 109.0,
+      "margin_change_lots": -227.0,
+      "margin_balance_lots": 3734.0,
+      "short_change_lots": -15.0,
+      "short_balance_lots": 94.0,
       "ma5": 4525.0,
       "ma10": 4317.5,
       "ma20": 4166.0,
@@ -2323,10 +2191,10 @@
       "foreign_lots": 3586.1,
       "trust_lots": -1095.7,
       "dealer_lots": -88.1,
-      "margin_change_lots": 73.0,
-      "margin_balance_lots": 23390.0,
-      "short_change_lots": -18.0,
-      "short_balance_lots": 143.0,
+      "margin_change_lots": -454.0,
+      "margin_balance_lots": 22936.0,
+      "short_change_lots": -20.0,
+      "short_balance_lots": 123.0,
       "ma5": 287.4,
       "ma10": 293.15,
       "ma20": 337.4,
@@ -2353,12 +2221,12 @@
       "turnover_twd": 10304813200.0,
       "limit_up": false,
       "foreign_lots": -2473.1,
-      "trust_lots": 3609.3,
+      "trust_lots": 3435.3,
       "dealer_lots": -226.1,
-      "margin_change_lots": -18.0,
-      "margin_balance_lots": 3289.0,
-      "short_change_lots": -24.0,
-      "short_balance_lots": 171.0,
+      "margin_change_lots": 4.0,
+      "margin_balance_lots": 3293.0,
+      "short_change_lots": -7.0,
+      "short_balance_lots": 164.0,
       "ma5": 1602.0,
       "ma10": 1516.0,
       "ma20": 1548.5,
@@ -2384,13 +2252,13 @@
       "volume_lots": 26016.5,
       "turnover_twd": 54299620135.0,
       "limit_up": false,
-      "foreign_lots": -3433.8,
+      "foreign_lots": -3410.8,
       "trust_lots": -66.7,
       "dealer_lots": 437.8,
-      "margin_change_lots": 555.0,
-      "margin_balance_lots": 27968.0,
-      "short_change_lots": -2.0,
-      "short_balance_lots": 24.0,
+      "margin_change_lots": 20.0,
+      "margin_balance_lots": 27988.0,
+      "short_change_lots": -8.0,
+      "short_balance_lots": 16.0,
       "ma5": 2124.0,
       "ma10": 2081.0,
       "ma20": 2148.5,
@@ -2417,12 +2285,12 @@
       "turnover_twd": 31480125540.0,
       "limit_up": false,
       "foreign_lots": -53.6,
-      "trust_lots": -640.0,
+      "trust_lots": -638.3,
       "dealer_lots": -27.9,
-      "margin_change_lots": -120.0,
-      "margin_balance_lots": 10569.0,
-      "short_change_lots": -4.0,
-      "short_balance_lots": 31.0,
+      "margin_change_lots": -49.0,
+      "margin_balance_lots": 10520.0,
+      "short_change_lots": -5.0,
+      "short_balance_lots": 26.0,
       "ma5": 3662.0,
       "ma10": 3590.5,
       "ma20": 3716.0,
@@ -2451,10 +2319,10 @@
       "foreign_lots": 1885.5,
       "trust_lots": -396.5,
       "dealer_lots": 282.4,
-      "margin_change_lots": -224.0,
-      "margin_balance_lots": 7503.0,
-      "short_change_lots": 62.0,
-      "short_balance_lots": 163.0,
+      "margin_change_lots": -112.0,
+      "margin_balance_lots": 7391.0,
+      "short_change_lots": -34.0,
+      "short_balance_lots": 129.0,
       "ma5": 659.0,
       "ma10": 657.8,
       "ma20": 778.55,
@@ -2469,35 +2337,10 @@
     },
     {
       "code": "4991",
-      "name": "環宇-KY",
-      "market": "otc",
-      "close": 208.5,
-      "change": -23.0,
-      "change_pct": -9.94,
-      "open": 227.0,
-      "high": 234.5,
-      "low": 208.5,
-      "volume_lots": 2083.6,
-      "turnover_twd": 450385876.0,
-      "limit_up": false,
-      "foreign_lots": -364.6,
-      "trust_lots": 0,
-      "dealer_lots": -6.2,
-      "margin_change_lots": -49.0,
-      "margin_balance_lots": 5422.0,
-      "short_change_lots": -5.0,
-      "short_balance_lots": 25.0,
-      "ma5": 230.1,
-      "ma10": 232.5,
-      "ma20": 252.18,
-      "ma_source": "yfinance",
-      "history_days": 62,
-      "history_last_date": "2026-12-23",
-      "above_ma5": false,
-      "above_ma10": false,
-      "above_ma20": false,
-      "ma_computed": true,
-      "ma_note": null
+      "name": null,
+      "market": null,
+      "close": null,
+      "note": "查無資料"
     }
   ],
   "us_market": {
@@ -2537,10 +2380,6 @@
       "data_date": "2026-12-23",
       "stale": false
     },
-    "TPEx daily_close_quotes": {
-      "data_date": "2026-12-23",
-      "stale": false
-    },
     "TWSE T86": {
       "data_date": "2026-12-23",
       "stale": false
@@ -2554,12 +2393,12 @@
       "stale": false
     },
     "TWSE MI_MARGN": {
-      "data_date": "2026-12-22",
-      "stale": true
+      "data_date": "2026-12-23",
+      "stale": false
     },
     "TPEx margin_balance": {
-      "data_date": "2026-12-22",
-      "stale": true
+      "data_date": "2026-12-23",
+      "stale": false
     },
     "yfinance US": {
       "data_date": "2026-12-21",
@@ -2572,8 +2411,14 @@
   },
   "errors": [
     {
-      "source": "history:TPEx st43",
-      "error": "Expecting value: line 1 column 1 (char 0)",
+      "source": "TPEx daily_close_quotes",
+      "error": "IncompleteRead(1103920 bytes read)",
+      "attempted_date": "2026-12-23",
+      "last_successful_date": null
+    },
+    {
+      "source": "holdings:4991",
+      "error": "收盤行情查無此代號",
       "attempted_date": "2026-12-23",
       "last_successful_date": null
     }
