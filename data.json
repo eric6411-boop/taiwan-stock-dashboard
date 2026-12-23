@@ -2,7 +2,7 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24T00:50:55+08:00",
+    "fetched_at": "2026-12-24T04:14:04+08:00",
     "market_status": "closed",
     "stale": true,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
@@ -350,7 +350,7 @@
   },
   "data_date": "2026-12-23",
   "requested_date": "2026-12-24",
-  "fetched_at": "2026-12-24T00:50:55+08:00",
+  "fetched_at": "2026-12-24T04:14:04+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -2503,33 +2503,33 @@
   "us_market": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 49852.23,
+      "close": 50021.4,
       "date": "2026-12-23",
-      "change_pct": 0.11
+      "change_pct": 0.44
     },
     "^GSPC": {
       "name": "S&P 500",
-      "close": 7327.21,
+      "close": 7363.86,
       "date": "2026-12-23",
-      "change_pct": -0.3
+      "change_pct": 0.2
     },
     "^IXIC": {
       "name": "Nasdaq",
-      "close": 24814.87,
+      "close": 24976.41,
       "date": "2026-12-23",
-      "change_pct": -0.81
+      "change_pct": -0.16
     },
     "^SOX": {
       "name": "費城半導體",
-      "close": 9630.21,
+      "close": 9767.2,
       "date": "2026-12-23",
-      "change_pct": -4.89
+      "change_pct": -3.54
     },
     "TSM": {
       "name": "台積電 ADR",
-      "close": 344.21,
+      "close": 348.15,
       "date": "2026-12-23",
-      "change_pct": -3.86
+      "change_pct": -2.76
     }
   },
   "sources": {
