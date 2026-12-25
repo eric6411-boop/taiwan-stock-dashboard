@@ -2,7 +2,7 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-24",
-    "fetched_at": "2026-12-25T22:20:42+08:00",
+    "fetched_at": "2026-12-26T00:44:53+08:00",
     "market_status": "closed",
     "stale": true,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
@@ -349,8 +349,8 @@
     ]
   },
   "data_date": "2026-12-24",
-  "requested_date": "2026-12-25",
-  "fetched_at": "2026-12-25T22:20:42+08:00",
+  "requested_date": "2026-12-26",
+  "fetched_at": "2026-12-26T00:44:53+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -2251,12 +2251,6 @@
     }
   },
   "errors": [
-    {
-      "source": "TWSE MI_INDEX fallback",
-      "error": "requested 2026-12-25 無法取得，退回 2026-12-24",
-      "attempted_date": "2026-12-25",
-      "last_successful_date": "2026-12-24"
-    },
     {
       "source": "history:TPEx st43",
       "error": "Expecting value: line 1 column 1 (char 0)",
