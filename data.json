@@ -2,9 +2,9 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T22:44:13+08:00",
+    "fetched_at": "2026-12-31T01:13:11+08:00",
     "market_status": "closed",
-    "stale": false,
+    "stale": true,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
     "index": {
       "code": "t00",
@@ -313,8 +313,8 @@
     ]
   },
   "data_date": "2026-12-30",
-  "requested_date": "2026-12-30",
-  "fetched_at": "2026-12-30T22:44:13+08:00",
+  "requested_date": "2026-12-31",
+  "fetched_at": "2026-12-31T01:13:11+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
@@ -873,12 +873,12 @@
       "trust_amount_twd": 70422852,
       "rank_amount_twd": 70422852,
       "thin_volume": false,
-      "ma5": 544.6,
-      "ma10": 558.0,
-      "ma20": 554.3,
+      "ma5": 546.4,
+      "ma10": 551.5,
+      "ma20": 552.85,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -1001,14 +1001,14 @@
       "trust_amount_twd": 37352000,
       "rank_amount_twd": 37352000,
       "thin_volume": true,
-      "ma5": 808.0,
-      "ma10": 814.0,
-      "ma20": 809.9,
+      "ma5": 811.2,
+      "ma10": 811.7,
+      "ma20": 810.2,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
-      "above_ma10": false,
+      "above_ma10": true,
       "above_ma20": true,
       "ma_computed": true,
       "ma_note": null
@@ -1033,12 +1033,12 @@
       "trust_amount_twd": 152145000,
       "rank_amount_twd": 28054215,
       "thin_volume": false,
-      "ma5": 285.0,
-      "ma10": 280.6,
-      "ma20": 294.23,
+      "ma5": 283.8,
+      "ma10": 273.2,
+      "ma20": 294.75,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -1225,12 +1225,12 @@
       "trust_amount_twd": 32710534,
       "rank_amount_twd": 6901060,
       "thin_volume": true,
-      "ma5": 389.8,
-      "ma10": 378.65,
-      "ma20": 356.93,
+      "ma5": 384.5,
+      "ma10": 373.0,
+      "ma20": 353.1,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -1513,12 +1513,12 @@
       "trust_amount_twd": 5225000,
       "rank_amount_twd": 776150,
       "thin_volume": true,
-      "ma5": 251.6,
-      "ma10": 245.0,
-      "ma20": 227.65,
+      "ma5": 252.8,
+      "ma10": 242.05,
+      "ma20": 225.43,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": false,
       "above_ma10": false,
       "above_ma20": true,
@@ -1673,12 +1673,12 @@
       "trust_amount_twd": 379906,
       "rank_amount_twd": 379906,
       "thin_volume": true,
-      "ma5": 115.2,
-      "ma10": 112.0,
-      "ma20": 108.35,
+      "ma5": 114.7,
+      "ma10": 110.55,
+      "ma20": 108.0,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -2220,12 +2220,12 @@
       "trust_amount_twd": 70422852,
       "rank_amount_twd": 70422852,
       "thin_volume": false,
-      "ma5": 544.6,
-      "ma10": 558.0,
-      "ma20": 554.3,
+      "ma5": 546.4,
+      "ma10": 551.5,
+      "ma20": 552.85,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": true,
@@ -2707,12 +2707,12 @@
       "margin_balance_lots": 5477.0,
       "short_change_lots": 9.0,
       "short_balance_lots": 29.0,
-      "ma5": 217.9,
-      "ma10": 225.15,
-      "ma20": 242.82,
+      "ma5": 216.6,
+      "ma10": 222.8,
+      "ma20": 245.68,
       "ma_source": "yfinance",
-      "history_days": 63,
-      "history_last_date": "2026-12-30",
+      "history_days": 62,
+      "history_last_date": "2026-12-29",
       "above_ma5": true,
       "above_ma10": true,
       "above_ma20": false,
@@ -2723,39 +2723,39 @@
   "us_market": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 50488.32,
+      "close": 50086.87,
       "date": "2026-12-30",
-      "change_pct": 0.06
+      "change_pct": -0.73
     },
     "^GSPC": {
       "name": "S&P 500",
-      "close": 7398.65,
+      "close": 7345.91,
       "date": "2026-12-30",
-      "change_pct": 0.07
+      "change_pct": -0.64
     },
     "^IXIC": {
       "name": "Nasdaq",
-      "close": 24950.6,
+      "close": 24757.49,
       "date": "2026-12-30",
-      "change_pct": 0.06
+      "change_pct": -0.72
     },
     "^SOX": {
       "name": "費城半導體",
-      "close": 9619.28,
+      "close": 9528.35,
       "date": "2026-12-30",
-      "change_pct": -0.16
+      "change_pct": -1.1
     },
     "TSM": {
       "name": "台積電 ADR",
-      "close": 346.87,
+      "close": 342.2,
       "date": "2026-12-30",
-      "change_pct": 1.25
+      "change_pct": -0.11
     }
   },
   "sources": {
     "TWSE MI_INDEX": {
       "data_date": "2026-12-30",
-      "stale": false
+      "stale": true
     },
     "TPEx daily_close_quotes": {
       "data_date": "2026-12-30",
@@ -2787,10 +2787,16 @@
     },
     "TWSE MIS intraday": {
       "data_date": "2026-12-30",
-      "stale": false
+      "stale": true
     }
   },
   "errors": [
+    {
+      "source": "TWSE MI_INDEX fallback",
+      "error": "requested 2026-12-31 無法取得，退回 2026-12-30",
+      "attempted_date": "2026-12-31",
+      "last_successful_date": "2026-12-30"
+    },
     {
       "source": "history:TPEx st43",
       "error": "Expecting value: line 1 column 1 (char 0)",
