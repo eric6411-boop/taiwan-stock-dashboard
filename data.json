@@ -2,7 +2,7 @@
   "schema_version": 3,
   "intraday": {
     "date": "2026-12-31",
-    "fetched_at": "2027-01-02T01:39:09+08:00",
+    "fetched_at": "2027-01-02T05:29:57+08:00",
     "market_status": "closed",
     "stale": true,
     "source": "TWSE MIS 即時行情（約 5 秒延遲）",
@@ -332,7 +332,7 @@
   },
   "data_date": "2026-12-31",
   "requested_date": "2027-01-02",
-  "fetched_at": "2027-01-02T01:39:09+08:00",
+  "fetched_at": "2027-01-02T05:29:57+08:00",
   "timezone": "Asia/Taipei",
   "index": {
     "name": "發行量加權股價指數",
